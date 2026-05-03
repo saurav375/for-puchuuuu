@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Anushre</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --soft-pink: #ffc2d1;
+            --deep-pink: #fb6f92;
+            --soft-blue: #bde0fe;
+            --deep-blue: #00b4d8;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--soft-blue), var(--soft-pink));
+            font-family: 'Quicksand', sans-serif;
+            text-align: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 450px;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(15px);
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(251, 111, 146, 0.2);
+            border: 2px solid white;
+        }
+
+        .hidden { display: none !important; }
+
+        /* Typography */
+        h1 { font-family: 'Dancing Script', cursive; color: var(--deep-pink); font-size: 2.8rem; margin: 10px 0; }
+        .cuteness-text { color: #555; font-size: 1.2rem; font-weight: 600; }
+
+        /* Buttons */
+        button {
+            background: linear-gradient(45deg, var(--deep-pink), #ff8fab);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(251, 111, 146, 0.4);
+            margin-top: 20px;
+        }
+
+        button:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(251, 111, 146, 0.6); }
+
+        /* Loading Bar */
+        .progress-bar {
+            width: 100%;
+            height: 15px;
+            background: #ffe5ec;
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--deep-blue), var(--deep-pink));
+            transition: width 0.1s linear;
+        }
+
+        /* Interactive Notes */
+        .note {
+            background: white;
+            padding: 18px;
+            margin: 12px 0;
+            border-radius: 15px;
+            cursor: pointer;
+            border-left: 6px solid var(--deep-pink);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+        .note:active { transform: scale(0.95); }
+        .note-content { display: none; margin-top: 10px; color: var(--deep-pink); font-weight: bold; animation: fadeIn 0.5s; }
+
+        /* Animations */
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes pulse { 
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        .big-heart-icon { width: 80px; fill: var(--deep-pink); animation: pulse 1.5s infinite; margin: 10px; }
+
+        /* Final Letter Styling */
+        .letter-box {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            border: 2px dashed var(--deep-pink);
+            margin-top: 20px;
+            text-align: left;
+            position: relative;
+        }
+        
+        .circle-btn-special {
+            width: 70px;
+            height: 70px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px auto;
+            border: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            cursor: pointer;
+            font-size: 2rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Part 1: Start -->
+        <div id="step1">
+            <img src="https://media.tenor.com/7vG1X6-N0tYAAAAi/milk-and-mocha-bear.gif" width="160" alt="Bear">
+            <h1>Hey Anushre cutiepie</h1>
+            <p class="cuteness-text">do u even know how cute you are ?</p>
+            <button onclick="goLoading()">check</button>
+        </div>
+
+        <!-- Part 2: Loading -->
+        <div id="step2" class="hidden">
+            <p style="font-weight: bold; color: #555;">Measuring your cuteness... ⏳</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="fill"></div>
+            </div>
+            <h2 id="counter" style="color: var(--deep-blue);">0%</h2>
+            <div id="warning" class="hidden">
+                <h3 style="color: #d63384;">⚠️ Warning: Too cute to handle!</h3>
+                <button onclick="goNotes()">Continue</button>
+            </div>
+        </div>
+
+        <!-- Part 3: The Notes -->
+        <div id="step3" class="hidden">
+            <svg class="big-heart-icon" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            <p style="font-weight: 600;">Tap each one to reveal</p>
+            
+            <div class="note" onclick="openNote(this, 1)">click Cutieee ❤️ <div class="note-content">I messed up... and i'm really sorry for that...</div></div>
+            <div class="note" onclick="openNote(this, 2)">click Cutieee ❤️ <div class="note-content">I promise i won't leave you</div></div>
+            <div class="note" onclick="openNote(this, 3)">click Cutieee ❤️ <div class="note-content">Please forgive me.... you are very valuable to me</div></div>
+            
+            <button id="nextBtn" class="hidden" onclick="goLetter()">see more</button>
+        </div>
+
+        <!-- Part 4: Final Message -->
+        <div id="step4" class="hidden">
+            <p>a little note for uhh</p>
+            <div style="font-size: 50px; animation: pulse 2s infinite;">✉️</div>
+            <button class="circle-btn-special" onclick="revealFinal()">💖🌻</button>
+            
+            <div id="lastMessage" class="hidden">
+                <img src="https://media.tenor.com/vHq0k80aT_0AAAAi/mocha-bear-flowers.gif" width="130">
+                <div class="letter-box">
+                    <p>I'm really sorry, my love. I upset the most precious and adorable person in my life — <b>You</b> 🤗</p>
+                    <p>Please forgive me my <b>PUCHUu</b> 😘💖 i won't leave you in this life or any other life. I promise.</p>
+                    <h2 style="text-align: center; color: var(--deep-pink); font-family: 'Dancing Script'; font-size: 2.5rem;">I love you</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let opened = 0;
+        const notesSet = new Set();
+
+        function goLoading() {
+            document.getElementById('step1').classList.add('hidden');
+            document.getElementById('step2').classList.remove('hidden');
+            let val = 0;
+            let interval = setInterval(() => {
+                val += 20;
+                if(val > 1000) val = 1000;
+                document.getElementById('fill').style.width = (val/10) + "%";
+                document.getElementById('counter').innerText = val + "%";
+                if(val === 1000) {
+                    clearInterval(interval);
+                    document.getElementById('warning').classList.remove('hidden');
+                }
+            }, 30);
+        }
+
+        function goNotes() {
+            document.getElementById('step2').classList.add('hidden');
+            document.getElementById('step3').classList.remove('hidden');
+        }
+
+        function openNote(el, id) {
+            el.querySelector('.note-content').style.display = 'block';
+            notesSet.add(id);
+            if(notesSet.size === 3) document.getElementById('nextBtn').classList.remove('hidden');
+        }
+
+        function goLetter() {
+            document.getElementById('step3').classList.add('hidden');
+            document.getElementById('step4').classList.remove('hidden');
+        }
+
+        function revealFinal() {
+            document.getElementById('lastMessage').classList.remove('hidden');
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
